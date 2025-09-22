@@ -21,6 +21,8 @@ export default function Products(){
     }
 
     
+
+    
     return(<section className="">
         <SectionTitle bannerText="Shop now"/>
         <div className="max-w-[1240px] my-10 grid grid-cols-1 mx-auto px-5 md:grid gap-2 md:grid-cols-3 lg:grid-cols-5">
@@ -44,7 +46,7 @@ export default function Products(){
                         const {id,title, slug, images,price} = product;
 
                         return(<div key={id} className="border border-gray-300 relative z-0">
-                            <img src={images[1]} alt={title} className="md:h-[150px] w-full object-contain md:object-cover" />
+                            <img src={images[0]} loading="lazy" alt={title} className="md:h-[150px] w-full object-contain md:object-cover" />
                             <div className="p-3">
                                 <h2 className="text-gray-700 font-bold truncate">{title}</h2>
                                 <p className="text-gray-700 truncate">{slug}</p>

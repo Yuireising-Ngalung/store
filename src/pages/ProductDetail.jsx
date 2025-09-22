@@ -34,7 +34,7 @@ export default function ProductDetail(){
                 :
                     <div className="mx-auto md:max-w-[1240px] w-[90%] shadow flex flex-col gap-5 md:flex-row p-5">
                         <div className="">
-                            <img src={product.images[0]} alt={product.title} className=""/>
+                            <img src={product.images[0]} alt={product.title} className="md:w-[300px] md:h-[300px] object-contain"/>
                             <div className="flex gap-2 mt-2">
                                 <img src={product.images[1]} alt={product.title} className="w-[80px] h-[80px] object-contain" />
                                 <img src={product.images[2]} alt={product.title} className="w-[80px] h-[80px] object-contain" />

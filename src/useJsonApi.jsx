@@ -8,7 +8,7 @@ export default function useJsonApi(endpoints='products'){
     const baseUrl = async () => {
         try{
 
-            const response = await fetch(`http://localhost:8000/${endpoints}`);
+            const response = await fetch(`https://api.escuelajs.co/api/v1/${endpoints}`);
             const data = await response.json();
             setIsLoading(false);
             setData(data);
