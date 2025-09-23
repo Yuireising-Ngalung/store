@@ -69,7 +69,7 @@ export default function Signup(){
                     <p className="text-red-500">{errorMsg}</p>
                 </div>
                 <div>
-                    <button className="rounded bg-blue-600 hover:bg-blue-800 text-white py-2 px-5">Sign up</button>
+                    <button className="rounded bg-blue-600 hover:bg-blue-800 hover:duration-1000 text-white py-2 px-5">Sign up</button>
                 </div>
                 <div>
                     <p>Already have Account? <span className="text-blue-600 cursor-pointer" onClick={() => setLoginSignup("Login")}>Login</span></p>

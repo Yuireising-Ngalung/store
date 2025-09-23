@@ -16,10 +16,10 @@ export default function Footer() {
             explicabo error.
           </p>
           <div className="flex gap-4">
-            <FaFacebook />
-            <FaInstagram />
-            <FaXTwitter />
-            <FaYoutube />
+            <FaFacebook className="text-2xl border p-1 rounded"/>
+            <FaInstagram className="text-2xl border p-1 rounded"/>
+            <FaXTwitter className="text-2xl border p-1 rounded"/>
+            <FaYoutube className="text-2xl border p-1 rounded"/>
           </div>
         </div>
         <div className="grid gap-5">

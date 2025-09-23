@@ -34,10 +34,39 @@ export default function ProductDetail(){
                 :
                     <div className="mx-auto md:max-w-[1240px] w-[90%] shadow flex flex-col gap-5 md:flex-row p-5">
                         <div className="">
-                            <img src={product.images[0]} alt={product.title} className="md:w-[300px] md:h-[300px] object-contain"/>
+                            <img 
+                            
+                                src={product.images[0] || 'https://placehold.co/400'} 
+                                alt={product.title} 
+                                loading="lazy"
+                                className="md:min-w-[300px] md:max-h-[300px] object-contain"
+                                onError={(e) => {
+                                    e.target.onerror = null;
+                                    e.target.src = 'https://placehold.co/400'
+                                }}
+
+                            />
                             <div className="flex gap-2 mt-2">
-                                <img src={product.images[1]} alt={product.title} className="w-[80px] h-[80px] object-contain" />
-                                <img src={product.images[2]} alt={product.title} className="w-[80px] h-[80px] object-contain" />
+                                <img 
+                                    src={product.images[1] || 'https://placehold.co/400'} 
+                                    alt={product.title}
+                                    loading="lazy" 
+                                    className="w-[80px] h-[80px] object-contain" 
+                                    onError = {(e) => {
+                                        e.target.onerror = null;
+                                        e.target.src = 'https://placehold.co/400';
+                                    }}
+                                />
+                                <img 
+                                    src={product.images[2] || 'https://placehold.co/400'} 
+                                    alt={product.title} 
+                                    loading="lazy"
+                                    className="w-[80px] h-[80px] object-contain" 
+                                    onError={(e) => {
+                                        e.target.onerror = null;
+                                        e.target.src = 'https://placehold.co/400'
+                                    }}    
+                                />
                             </div>
                         </div>
                         
@@ -49,6 +78,10 @@ export default function ProductDetail(){
                             <p>$ <span className="font-bold">{product.price}</span></p>
                         </div>
 
+                        {/* <div className="grid grid-cols-2">
+                            <button className="py-2 px-5 bg-gray-950 text-white cursor-pointer hover:bg-red-900">Buy Now</button>    
+                            <button className="py-2 px-5 bg-blue-600 text-white cursor-pointer hover:bg-blue-800" onClick={() => handleView(id)}>Add to Cart</button>    
+                        </div> */}
                         
                     </div>
             }

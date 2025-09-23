@@ -14,6 +14,7 @@ const Cart = lazy(() => import('./pages/Cart'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const CreateProductForm = lazy(() => import('./pages/adminDashboard/CreateProductForm'));
 const UpdateProductForm = lazy(() => import('./pages/adminDashboard/UpdateProductForm'));
+const Service = lazy(() => import('./pages/Service'));
 const Frame = lazy(() => import('./pages/Frame'));
 
 
@@ -26,6 +27,7 @@ export default function App(){
       <Routes>
         <Route path="/" element={<Products />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="service" element={<Service />} />
         <Route path="login" element={<Login />} />
         <Route path="products/:id" element={<ProductDetail />} />
         <Route path="cart" element={<Cart />} />

@@ -42,13 +42,14 @@ export default function Header(){
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
             />
-            <button className="outline px-4 rounded-r"><FaSearch /></button>
+            <button className="outline px-4 rounded-r hover:bg-yellow-500"><FaSearch /></button>
         </form>
            
 
         {/* Tablet or Laptop Navagation */}
         <nav className="hidden uppercase justify-end md:flex gap-3">
-            <Link to="/contact">Contact</Link>
+            <Link to="/service" className="">Service</Link>
+            <Link to="/contact" className="">Contact</Link>
             <Link to='/login'><FaRightToBracket className="text-2xl"/></Link>
             <Link to='/cart' className="relative">
                 <span className="absolute -top-4 -right-3 bg-white rounded-full px-2 text-red-600">{state.count}</span>
@@ -63,7 +64,7 @@ export default function Header(){
             <div className="bg-blue-950 h-[20vh] flex justify-center items-center">
                 <Link to='/' className="text-white text-4xl"><span className="text-yellow-500 italic">My</span>Store</Link>
             </div>
-            <Link to="/contact" className="w-[100%] p-3 uppercase hover:bg-blue-950 hover:text-white hover:duration-300">Contact us</Link>
+            <Link to="/service" className="w-[100%] p-3 uppercase hover:bg-blue-950 hover:text-white hover:duration-300">Service</Link>
             <Link to="/contact" className="w-[100%] p-3 uppercase hover:bg-blue-950 hover:text-white hover:duration-300">Contact us</Link>
         </nav>
     

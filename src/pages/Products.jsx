@@ -46,7 +46,17 @@ export default function Products(){
                         const {id,title, slug, images,price} = product;
 
                         return(<div key={id} className="border border-gray-300 relative z-0">
-                            <img src={images[0]} loading="lazy" alt={title} className="md:h-[150px] w-full object-contain md:object-cover" />
+                            <img 
+                                src={images || 'https://placehold.co/400'} 
+                                loading="lazy" 
+                                alt={title} 
+                                className="md:h-[150px] w-full object-contain md:object-cover" 
+                                onError={(e) => {
+                                    e.target.onerror = null;
+                                    e.target.src = "https://placehold.co/400"
+                                    }
+                                }   
+                            />
                             <div className="p-3">
                                 <h2 className="text-gray-700 font-bold truncate">{title}</h2>
                                 <p className="text-gray-700 truncate">{slug}</p>
