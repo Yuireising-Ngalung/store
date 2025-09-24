@@ -9,15 +9,15 @@ import SectionTitle from "../component/SectionTitle";
 export default function Products(){
 
     const {isLoading} = useJsonApi();
-    const {filterData,dispatch} = useContext(ContextApi);
+    const {filterData,state,dispatch} = useContext(ContextApi);
     const navigate = useNavigate();
 
     const handleView = (productId) => {
         navigate(`/products/${productId}`);
     }
 
-    const addToCart = (productId) => {
-        dispatch({type:"ADD_TO_CART", payload:{id:productId}})
+    const addToCart = (productId, product) => {
+        dispatch({type:"ADD_TO_CART", payload:{id:productId, product: product}})
     }
 
     
@@ -25,6 +25,7 @@ export default function Products(){
     
     return(<section className="">
         <SectionTitle bannerText="Shop now"/>
+        {state.exist && <p>{state.exist}</p>}
         <div className="max-w-[1240px] my-10 grid grid-cols-1 mx-auto px-5 md:grid gap-2 md:grid-cols-3 lg:grid-cols-5">
             {
                 isLoading 
@@ -66,7 +67,7 @@ export default function Products(){
                                 <button className="py-2 px-5 bg-gray-950 text-white cursor-pointer hover:bg-red-900">Buy Now</button>    
                                 <button className="py-2 px-5 bg-blue-600 text-white cursor-pointer hover:bg-blue-800" onClick={() => handleView(id)}>View</button>    
                             </div>
-                            <FaHeart onClick={() => {addToCart(id)}} title="add to cart" className="absolute top-1 right-1 text-red-600 hover:text-yellow-300 text-[20px]"/>
+                            <FaHeart onClick={() => {addToCart(id,product)}} title="add to cart" className="absolute top-1 right-1 text-red-600 hover:text-yellow-300 text-[20px]"/>
                         </div>)
 
                     })

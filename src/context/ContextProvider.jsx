@@ -18,6 +18,11 @@ export default function ContextProvider({children}){
     const [confirmPassword, setConfirmPassword] = useState('');
     const [errorMsg, setErrorMsg] = useState('');
 
+    // Reducer Hook
+    const initialState = {
+        cartItem:[]
+    }
+
     useEffect(() => {
         baseUrl()
     }, [])
@@ -34,11 +39,7 @@ export default function ContextProvider({children}){
 
 
 
-    // Reducer Hook
-    const initialState = {
-        count:0,
-        cartItem:[],
-    }
+    
     const [state,dispatch] = useReducer(reducer, initialState)
 
     // Handle Search or filter

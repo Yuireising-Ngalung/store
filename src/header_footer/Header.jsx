@@ -30,7 +30,7 @@ export default function Header(){
                 <Link to='/login'><FaRightToBracket className="md:hidden text-2xl"/></Link>
                 <Link to='/cart'>
                     <FaCartArrowDown className="md:hidden text-2xl"/>
-                    <span className="md:hidden absolute top-1 right-4 rounded-full px-2 text-white font-bold">{state.count}</span>
+                    <span className="md:hidden absolute top-1 right-4 rounded-full px-2 text-white font-bold">{state.cartItem.length}</span>
                 </Link>
             </div>
         </div>
@@ -52,7 +52,7 @@ export default function Header(){
             <Link to="/contact" className="">Contact</Link>
             <Link to='/login'><FaRightToBracket className="text-2xl"/></Link>
             <Link to='/cart' className="relative">
-                <span className="absolute -top-4 -right-3 bg-white rounded-full px-2 text-red-600">{state.count}</span>
+                <span className="absolute -top-4 -right-3 bg-white rounded-full px-2 text-red-600">{state.cartItem.length}</span>
                 <FaCartArrowDown className="text-2xl"/>
             </Link>
         </nav>
