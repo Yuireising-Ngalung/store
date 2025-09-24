@@ -56,7 +56,8 @@ export default function Products(){
                                     e.target.onerror = null;
                                     e.target.src = "https://placehold.co/400"
                                     }
-                                }   
+                                } 
+                                onClick={() => handleView(id)}  
                             />
                             <div className="p-3">
                                 <h2 className="text-gray-700 font-bold truncate">{title}</h2>
